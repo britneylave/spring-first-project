@@ -2,11 +2,10 @@ package com.britneylave.service;
 
 import com.britneylave.api.SlotDtos.BookSlotRequest;
 import com.britneylave.api.SlotDtos.BookingResponse;
-import com.britneylave.client.CustomerClient;
-import com.britneylave.client.NotificationClient;
 import com.britneylave.client.OrderClient;
 import com.britneylave.event.BookingConfirmedEvent;
 import com.britneylave.event.BookingRescheduledEvent;
+import com.britneylave.exception.OrderNotFoundException;
 import com.britneylave.repository.BookingRepository;
 import com.britneylave.repository.SlotRepository;
 import org.springframework.context.ApplicationEventPublisher;
@@ -42,7 +41,7 @@ public class BookingService {
     public BookingResponse bookSlot(String customerId, BookSlotRequest request) {
         // prReviewHere
         var order = orderClient.findById(request.orderId()).orElseThrow(
-                () -> new IllegalArgumentException("Order not found"));
+                () -> new OrderNotFoundException("Order not found"));
 
         if (!order.customerId().equals(customerId)) {
             throw new IllegalArgumentException("Order does not belong to customer");

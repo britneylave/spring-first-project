@@ -72,8 +72,6 @@ class BookingServiceTest {
                 bookingRepository,
                 slotRepository,
                 orderClient,
-                customerClient,
-                notificationClient,
                 fixedClock
         );
 
